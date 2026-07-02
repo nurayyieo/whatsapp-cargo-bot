@@ -1,0 +1,42 @@
+bot:
+  # Можно оставить пустым и указать WHATSAPP_GROUP_ID в .env
+  groupId: ""
+  sessionName: "cargo-bot-session"
+  printGroupsOnReady: true
+  ignoreOwnMessages: true
+
+whatsapp:
+  puppeteer:
+    headless: true
+    args:
+      - "--no-sandbox"
+      - "--disable-setuid-sandbox"
+      - "--disable-dev-shm-usage"
+
+report:
+  schedule: "0 18 * * *"
+  timezone: "Asia/Almaty"
+  defaultLanguage: "ru"
+  askAfterReport: true
+
+database:
+  path: "data/cargo.db"
+
+stt:
+  provider: "vosk"
+  autoDetectLanguage: true
+  pythonPath: "python"
+  scriptPath: "scripts/transcribe_vosk.py"
+  minConfidence: 0.10
+  minTextLength: 2
+  models:
+    ru: "models/vosk-model-ru-0.42"
+    kk: "models/vosk-model-kz-0.42"
+
+audio:
+  dir: "data/audio"
+  wavDir: "data/audio/wav"
+
+logging:
+  dir: "data/logs"
+  level: "info"
